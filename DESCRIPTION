@@ -1,0 +1,15 @@
+Package: regimemix
+Type: Package
+Title: Temporal Mixture Models and Hidden Markov Regime Models
+Version: 1.0.0
+Authors@R: c(
+    person("Reetom", "Gangopadhyay", email = "rgangopa@bu.edu",
+        role = c("aut", "cre")),
+    person("Luis", "Carvalho", role = "aut"))
+Description: Fits Dirichlet process mixtures, temporally weighted mixtures,
+    Gaussian hidden Markov models, and a truncated stochastic volatility
+    hidden Markov model. Includes regime-switching simulations and
+    posterior state-duration summaries for research workflows.
+License: file LICENSE
+Encoding: UTF-8
+Imports: stats, graphics

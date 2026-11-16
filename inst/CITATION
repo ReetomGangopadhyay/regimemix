@@ -1,0 +1,8 @@
+bibentry(
+  key = "regimemix2026",
+  bibtype = "Manual",
+  title = "regimemix: Temporal Mixture Models and Hidden Markov Regime Models",
+  author = c(person("Reetom", "Gangopadhyay"), person("Luis", "Carvalho")),
+  year = "2026",
+  note = paste("R package version", meta$Version)
+)
