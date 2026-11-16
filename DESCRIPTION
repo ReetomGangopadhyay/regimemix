@@ -10,6 +10,6 @@ Description: Fits Dirichlet process mixtures, temporally weighted mixtures,
     Gaussian hidden Markov models, and a truncated stochastic volatility
     hidden Markov model. Includes regime-switching simulations and
     posterior state-duration summaries for research workflows.
-License: file LICENSE
+License: MIT + file LICENSE
 Encoding: UTF-8
 Imports: stats, graphics
