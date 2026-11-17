@@ -8,9 +8,11 @@
 dpm_gibbs(y, alpha = 1, its = 1000, mu0 = 0, lambda0 = 1, alpha0 = 1, beta0 = 1) 
 tdpm_gibbs(y, t_idx = seq_along(y), alpha = 0.1, its = 3000, burn_in = 1000, thin = 5, 
     mu0 = 0, lambda0 = 1, alpha0 = 1, beta0 = 1, tau = 10, sticky = 0) 
-tdpm_gibbs_future(y, t_idx = seq_along(y), alpha = 0.1, its = 3000, burn_in = 1000, thin = 5, 
-    mu0 = 0, lambda0 = 1, alpha0 = 1, beta0 = 1, tau = 10, sticky = 0, verbose = FALSE, 
-    verbose_every = 200L, future_cap = 3) 
+tdpm_gibbs_future(y, t_idx = seq_along(y), alpha = 0.1,
+    its = 3000, burn_in = 1000, thin = 5, mu0 = 0,
+    lambda0 = 1, alpha0 = 1, beta0 = 1, tau = 10,
+    sticky = 0, verbose = FALSE, verbose_every = 200L,
+    future_cap = 3)
 }
 \arguments{
 \item{y}{Finite numeric observations.}

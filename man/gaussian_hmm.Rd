@@ -5,8 +5,9 @@
 \description{Compute log-space forward-backward probabilities or estimate Gaussian emission and transition parameters using expectation maximization.}
 \usage{
 hmm_forward_backward(y, A, mu, sigma, init_prob = NULL) 
-fit_gaussian_hmm_em(y, K = 2, n_iter = 200, tol = 1e-08, init_mu = NULL, init_sigma = NULL, 
-    init_A = NULL, init_prob = NULL, reorder_by_sigma = TRUE, verbose = FALSE) 
+fit_gaussian_hmm_em(y, K = 2, n_iter = 200, tol = 1e-08,
+    init_mu = NULL, init_sigma = NULL, init_A = NULL,
+    init_prob = NULL, reorder_by_sigma = TRUE, verbose = FALSE)
 }
 \arguments{
 \item{y}{Finite numeric observations.}
