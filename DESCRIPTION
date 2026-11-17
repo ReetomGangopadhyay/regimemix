@@ -5,7 +5,7 @@ Version: 1.0.0
 Authors@R: c(
     person("Reetom", "Gangopadhyay", email = "rgangopa@bu.edu",
         role = c("aut", "cre")),
-    person("Luis", "Carvalho", role = "aut"))
+    person("Luis", "Carvalho", email = "lecarval@bu.edu", role = "aut"))
 Description: Fits Dirichlet process mixtures, temporally weighted mixtures,
     Gaussian hidden Markov models, and a truncated stochastic volatility
     hidden Markov model. Includes regime-switching simulations and
