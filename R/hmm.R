@@ -245,9 +245,7 @@ fit_gaussian_hmm_em <- function(
 }
 
 # 4. Demo wrappers
-run_hmm_demo_2state_returns <- function(seed = 123, n = 200, switch = 100) {
-  restore_rng <- local_seed(seed)
-  on.exit(restore_rng(), add = TRUE)
+run_hmm_demo_2state_returns <- function(n = 200, switch = 100) {
   sim <- rs_garch_2(
     n = n,
     switch = switch,
@@ -258,9 +256,7 @@ run_hmm_demo_2state_returns <- function(seed = 123, n = 200, switch = 100) {
   list(sim = sim, fit = fit, switch = switch)
 }
 
-run_hmm_demo_3state_proxy <- function(seed = 123, n = 300, switch1 = 100, switch2 = 200, eps = 1e-10) {
-  restore_rng <- local_seed(seed)
-  on.exit(restore_rng(), add = TRUE)
+run_hmm_demo_3state_proxy <- function(n = 300, switch1 = 100, switch2 = 200, eps = 1e-10) {
   sim <- rs_garch_3(
     n = n,
     switch1 = switch1,
@@ -461,7 +457,6 @@ sv_ihmm_mcmc <- function(
     a_alp      = 2,  b_alp  = 8,   
     sv_a       = 5,                 
     sv_b       = 0.25,              
-    seed       = 123,
     verbose_every = 0
 ) {
   check_numeric(r, "r", 5)
@@ -474,8 +469,6 @@ sv_ihmm_mcmc <- function(
     check_scalar(get(nm), nm, 0, strict = TRUE)
   if (!is.null(verbose_every)) check_scalar(verbose_every, "verbose_every", 0, integer = TRUE)
   if (!is.finite(stats::var(r))) stop("Return variance exceeds numeric range; rescale r.", call. = FALSE)
-  restore_rng <- local_seed(seed)
-  on.exit(restore_rng(), add = TRUE)
   r <- as.numeric(r)
   T_len <- length(r)
   if (T_len < 5) stop("Need at least 5 observations.")

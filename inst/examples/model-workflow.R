@@ -22,7 +22,8 @@ durations <- summarize_durations(mixture$Z_samples)
 stopifnot(nrow(mixture$Z_samples) == 10L, all(durations$duration > 0))
 
 chains <- lapply(c(101, 202), function(seed) {
-  sv_ihmm_mcmc(r, K_trunc = 6, n_burnin = 10, n_draws = 20, seed = seed)
+  set.seed(seed)
+  sv_ihmm_mcmc(r, K_trunc = 6, n_burnin = 10, n_draws = 20)
 })
 indices <- seq.int(1L, nrow(chains[[1]]$h), by = 2L)
 phi_draws <- lapply(chains, function(fit) fit$phi[indices])

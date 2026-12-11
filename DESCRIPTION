@@ -1,7 +1,7 @@
 Package: regimemix
 Type: Package
 Title: Temporal Mixture Models and Hidden Markov Regime Models
-Version: 1.0.0
+Version: 1.0.1
 Authors@R: c(
     person("Reetom", "Gangopadhyay", email = "rgangopa@bu.edu",
         role = c("aut", "cre")),

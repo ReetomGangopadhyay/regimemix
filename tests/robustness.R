@@ -74,24 +74,20 @@ for (r in list(rep(0,5), c(0,0,0,0,10), 1:5)) {
   expect_error(predictive_lpl(r, fit, 0), "t0")
   expect_error(predictive_lpl(r[-1], fit, 1), "matching r")
 }
-set.seed(1234); rng <- .Random.seed
-fit1 <- sv_ihmm_mcmc(1:6, n_burnin = 1, n_draws = 2, seed = 20)
-stopifnot(identical(rng, .Random.seed))
-fit2 <- sv_ihmm_mcmc(1:6, n_burnin = 1, n_draws = 2, seed = 20)
+set.seed(20)
+fit1 <- sv_ihmm_mcmc(1:6, n_burnin = 1, n_draws = 2)
+set.seed(20)
+fit2 <- sv_ihmm_mcmc(1:6, n_burnin = 1, n_draws = 2)
 stopifnot(identical(fit1, fit2))
-invisible(sv_ihmm_mcmc(1:6, n_burnin = 1, n_draws = 2, seed = NULL))
-stopifnot(!identical(rng, .Random.seed))
 p <- list(mu = 0, omega = .01, alpha = .1, beta = .8)
 expect_error(rs_garch_2(10, 5, p, modifyList(p, list(beta = 1))), "alpha.*beta")
 expect_error(rs_garch_3(10, 2.5, 5, p, p, p), "switch1")
-# Local seeding also restores an absent RNG state and restores on errors.
-saved <- .Random.seed
-rm(list = ".Random.seed", envir = .GlobalEnv)
-invisible(run_hmm_demo_2state_returns(n = 10, switch = 5, seed = 1))
-stopifnot(!exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE))
-assign(".Random.seed", saved, envir = .GlobalEnv)
-expect_error(run_hmm_demo_2state_returns(n = 2, switch = 1, seed = 1), "n must")
-stopifnot(identical(.Random.seed, saved))
+# Callers control reproducibility for demos too.
+set.seed(1)
+demo1 <- run_hmm_demo_2state_returns(n = 10, switch = 5)
+set.seed(1)
+demo2 <- run_hmm_demo_2state_returns(n = 10, switch = 5)
+stopifnot(identical(demo1, demo2))
 
 # Small-concentration Dirichlet sampling must remain finite and normalized.
 p <- regimemix:::safe_dirichlet(rep(1e-10, 5))

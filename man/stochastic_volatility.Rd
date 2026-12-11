@@ -4,8 +4,9 @@
 \title{Truncated Stochastic Volatility Hidden Markov Model}
 \description{Fit a fixed-truncation stochastic volatility model using forward filtering and backward sampling. This research implementation is not a slice or beam sampler.}
 \usage{
-sv_ihmm_mcmc(r, K_trunc = 20, n_burnin = 2000, n_draws = 2000, lambda_h = 5, a_eta = 2, 
-    b_eta = 8, a_alp = 2, b_alp = 8, sv_a = 5, sv_b = 0.25, seed = 123, verbose_every = 0) 
+sv_ihmm_mcmc(r, K_trunc = 20, n_burnin = 2000, n_draws = 2000,
+    lambda_h = 5, a_eta = 2, b_eta = 8, a_alp = 2, b_alp = 8,
+    sv_a = 5, sv_b = 0.25, verbose_every = 0)
 predictive_lpl(r, fit, t0) 
 }
 \arguments{
@@ -20,7 +21,6 @@ predictive_lpl(r, fit, t0)
 \item{b_alp}{Positive gamma prior rate for transition concentration.}
 \item{sv_a}{Positive inverse-gamma prior shape for volatility innovation variance.}
 \item{sv_b}{Positive inverse-gamma prior scale for volatility innovation variance.}
-\item{seed}{Optional nonnegative integer seed, local to this call. The caller RNG state is restored afterward. NULL consumes the caller RNG stream.}
 \item{verbose_every}{Progress interval; for the SV sampler, NULL or zero disables printing.}
 \item{fit}{Fitted object returned by sv_ihmm_mcmc.}
 \item{t0}{Integer conditioning index from one to sample length minus one.}
@@ -38,7 +38,7 @@ Proposals for \code{phi} are accepted only inside \code{abs(phi) < 0.9999}.
 Burn-in is discarded internally; every subsequent draw is stored.
 There is no internal thinning argument. Thinning and multiple-chain ESS
 and Gelman--Rubin diagnostics must be computed downstream. Use different
-seeds for distinct chains. Inspect trace plots and effective sample sizes for each parameter.
+seeds for distinct chains by calling \code{set.seed()} before each call. Inspect trace plots and effective sample sizes for each parameter.
 Raw state labels are not aligned between draws or chains. \code{mu_st} and
 \code{omega2_st} contain parameters selected along each sampled path, not
 parameter tables for all truncated states.

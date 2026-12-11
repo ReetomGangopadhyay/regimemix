@@ -69,17 +69,3 @@ check_labels <- function(z, name = "z") {
       (!is.finite(z) | z != floor(z) | abs(z) > .Machine$integer.max)))
     stop(name, " must contain integer state labels or NA.", call. = FALSE)
 }
-
-local_seed <- function(seed) {
-  if (is.null(seed)) return(function() invisible(NULL))
-  check_scalar(seed, "seed", 0, integer = TRUE)
-  existed <- exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
-  old <- if (existed) get(".Random.seed", envir = .GlobalEnv) else NULL
-  set.seed(seed)
-  function() {
-    if (existed) assign(".Random.seed", old, envir = .GlobalEnv)
-    else if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE))
-      rm(list = ".Random.seed", envir = .GlobalEnv)
-    invisible(NULL)
-  }
-}

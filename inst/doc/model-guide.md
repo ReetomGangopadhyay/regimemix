@@ -168,7 +168,7 @@ and scale `sv_b = 0.25`. The implementation accepts
 There is no SV `thin` argument. Thinning, if desired, is performed afterward.
 Compare separate chains when assessing mixing. The package does not
 calculate ESS or Gelman–Rubin statistics itself. Use distinct seeds for separate
-chains: repeated calls with the default seed repeat the same chain. Inspect traces and effective sample sizes for `phi` and the innovation variance before summarizing the chains.
+chains: call `set.seed()` before each sampler call to reproduce a run. The sampler itself uses the caller's RNG stream. Inspect traces and effective sample sizes for `phi` and the innovation variance before summarizing the chains.
 
 Matrices have draws in rows and time in columns. `mu_st` and `omega2_st` are
 parameters selected along each sampled state path; they are not draws-by-states

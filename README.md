@@ -7,7 +7,7 @@ regimemix fits temporal mixture models and hidden Markov models to financial tim
 From the directory containing the release archive, run
 
 ```r
-install.packages("regimemix_1.0.0.tar.gz", repos = NULL, type = "source")
+install.packages("regimemix_1.0.1.tar.gz", repos = NULL, type = "source")
 library(regimemix)
 ```
 
@@ -48,5 +48,5 @@ Run `citation("regimemix")` to cite the software. Use `help(package = "regimemix
 
 ```sh
 R CMD build regimemix
-R CMD check --no-manual --no-vignettes regimemix_1.0.0.tar.gz
+R CMD check --as-cran regimemix_1.0.1.tar.gz
 ```

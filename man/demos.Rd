@@ -6,13 +6,12 @@
 \title{Simulated Hidden Markov Model Demonstrations}
 \description{Generate synthetic data, fit Gaussian hidden Markov models, and plot the results using base graphics.}
 \usage{
-run_hmm_demo_2state_returns(seed = 123, n = 200, switch = 100) 
-run_hmm_demo_3state_proxy(seed = 123, n = 300, switch1 = 100, switch2 = 200, eps = 1e-10) 
+run_hmm_demo_2state_returns(n = 200, switch = 100)
+run_hmm_demo_3state_proxy(n = 300, switch1 = 100, switch2 = 200, eps = 1e-10)
 plot_hmm_demo_2state(obj) 
 plot_hmm_demo_3state(obj) 
 }
 \arguments{
-\item{seed}{Optional nonnegative integer seed, local to this call. The caller RNG state is restored afterward. NULL consumes the caller RNG stream.}
 \item{n}{Integer simulation length.}
 \item{switch}{Last observation in the first regime.}
 \item{switch1}{Last observation in the first regime.}
@@ -26,6 +25,7 @@ These helpers simulate returns. The three-state demo uses
 \code{log(r^2 + eps)} without rolling smoothing. To use a smoothed proxy,
 construct the log of a trailing mean of squared returns plus an offset
 with \code{stats::filter} before calling \code{fit_gaussian_hmm_em}.
+Call \code{set.seed()} before a wrapper for a reproducible simulation.
 
 The proxy plot shows the smoothed probability of the state with the highest mean log proxy.
 }
